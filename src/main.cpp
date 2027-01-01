@@ -3,6 +3,8 @@
 
 #include <iostream>
 
+#include "logs.h"
+
 
 int main()
 {
@@ -11,7 +13,7 @@ int main()
 	// Initialize GLFW
 	if (!glfwInit())
 	{
-		std::cerr << "Failed to initialize GLFW\n";
+		logs::error("Failed to initialize GLFW");
 		return -1;
 	}
 
@@ -20,15 +22,15 @@ int main()
 	switch (platform)
 	{
 	case GLFW_PLATFORM_WAYLAND:
-		std::cout << "Platform: WAYLAND\n";
+		logs::info("Platform: WAYLAND");
 		break;
 
 	case GLFW_PLATFORM_X11:
-		std::cout << "Platform: X11\n";
+		logs::info("Platform: X11");
 		break;
 
 	default:
-		std::cout << "Platform: UNKNOWN\n";
+		logs::info("Platform: UNKNOWN");
 		break;
 	}
 
@@ -46,7 +48,7 @@ int main()
 
 	if (!window)
 	{
-		std::cerr << "Failed to create GLFW window\n";
+		logs::error("Failed to create GLFW window");
 		glfwTerminate();
 		return -1;
 	}

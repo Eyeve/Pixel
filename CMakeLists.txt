@@ -50,20 +50,42 @@ FetchContent_MakeAvailable(glm)
 find_package(Threads REQUIRED)
 
 # ========================================
+# Lib Graphic
+# ========================================
+
+add_library(graphic
+        src/graphic/graphic.cpp
+        src/graphic/window/window.cpp
+)
+target_include_directories(graphic PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/graphic"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/graphic/window"
+)
+target_compile_options(graphic PRIVATE -Wall -Wextra -Wpedantic)
+
+# ========================================
+# Lib Logger
+# ========================================
+
+add_library(logs
+        src/logs/logs.cpp
+)
+target_include_directories(logs PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/logs"
+)
+target_compile_options(logs PRIVATE -Wall -Wextra -Wpedantic)
+
+# ========================================
 # Project
 # ========================================
 
-#add_library(core
-#)
-#target_include_directories(core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
-#target_compile_options(core PRIVATE -Wall -Wextra -Wpedantic)
-
-find_package(Threads REQUIRED)
 add_executable(pixel
         src/main.cpp
 )
 target_include_directories(pixel PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_link_libraries(pixel PRIVATE
+        graphic
+        logs
         Threads::Threads
         Vulkan::Vulkan
         glfw
