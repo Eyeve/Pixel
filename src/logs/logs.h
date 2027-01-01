@@ -4,11 +4,11 @@
 
 namespace logs
 {
-void log(const std::string_view prefix, const std::string_view msg);
+void log(std::string_view prefix, std::string_view msg);
 
-void info(const std::string_view msg);
+void info(std::string_view msg);
 
-void warning(const std::string_view msg);
+void warning(std::string_view msg);
 
-void error(const std::string_view msg);
+void error(std::string_view msg);
 }

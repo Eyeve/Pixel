@@ -18,7 +18,7 @@ public:
 
 	void destroy();
 
-	bool shouldClose();
+	bool shouldClose() const;
 
 private:
 	GLFWwindow* window_;

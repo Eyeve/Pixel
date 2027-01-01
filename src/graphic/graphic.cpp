@@ -24,7 +24,7 @@ Graphic::~Graphic()
 	glfwTerminate();
 }
 
-bool Graphic::updateWindow()
+bool Graphic::updateWindow() const
 {
 	if (!window_.shouldClose())
 	{

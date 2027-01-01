@@ -10,7 +10,7 @@ public:
 
 	~Graphic();
 
-	bool updateWindow();
+	bool updateWindow() const;
 
 private:
 	Window window_;

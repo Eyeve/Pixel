@@ -1,6 +1,6 @@
 #include "window.h"
 
-#include <thread>
+#include <stdexcept>
 
 Window::Window()
 	: window_(nullptr)
@@ -36,7 +36,7 @@ void Window::destroy()
 	}
 }
 
-bool Window::shouldClose()
+bool Window::shouldClose() const
 {
 	return glfwWindowShouldClose(window_);
 }

@@ -10,22 +10,22 @@ constexpr std::string_view RESET = "\033[0m";
 constexpr std::string_view RED = "\033[31m";
 }
 
-void log(const std::string_view prefix, const std::string_view msg)
+void log(std::string_view prefix, std::string_view msg)
 {
 	std::cout << '[' << prefix << "] " << msg << '\n';
 }
 
-void info(const std::string_view msg)
+void info(std::string_view msg)
 {
 	log("i", msg);
 }
 
-void warning(const std::string_view msg)
+void warning(std::string_view msg)
 {
 	log("!", msg);
 }
 
-void error(const std::string_view msg)
+void error(std::string_view msg)
 {
 	std::cerr << "[x] " << RED << msg << RESET << '\n';
 }
