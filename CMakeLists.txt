@@ -61,6 +61,12 @@ target_include_directories(graphic PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/src/graphic"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/graphic/window"
 )
+target_link_libraries(graphic PUBLIC
+        Threads::Threads
+        Vulkan::Vulkan
+        glfw
+        glm::glm
+)
 target_compile_options(graphic PRIVATE -Wall -Wextra -Wpedantic)
 
 # ========================================
@@ -86,10 +92,6 @@ target_include_directories(pixel PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_link_libraries(pixel PRIVATE
         graphic
         logs
-        Threads::Threads
-        Vulkan::Vulkan
-        glfw
-        glm::glm
 )
 target_compile_options(pixel PRIVATE -Wall -Wextra -Wpedantic)
 target_compile_definitions(pixel PRIVATE PROJECT_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
