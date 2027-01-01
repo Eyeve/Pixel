@@ -15,9 +15,9 @@ Window::~Window()
 void Window::create()
 {
 	window_ = glfwCreateWindow(
-		1280,
-		720,
-		"pixel",
+		START_WIDTH,
+		START_HEIGHT,
+		TITLE,
 		nullptr,
 		nullptr
 		);
